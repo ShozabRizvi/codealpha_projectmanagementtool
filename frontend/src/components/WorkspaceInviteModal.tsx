@@ -15,8 +15,8 @@ const WorkspaceInviteModal: React.FC<Props> = ({ onClose }) => {
     if (!email) return;
     setLoading(true);
     try {
-      await apiFetch('/workspaces/invite', { method: 'POST', body: JSON.stringify({ email }) });
-      toast.success('Invitation sent to ' + email);
+      const result = await apiFetch('/workspaces/invite', { method: 'POST', body: JSON.stringify({ email }) });
+      toast.success(result?.demo ? 'Invitation noted in this browser. No email was sent.' : 'Invitation sent to ' + email);
       onClose();
     } catch (err: any) {
       toast.error(err.message || 'Failed to send invite');
