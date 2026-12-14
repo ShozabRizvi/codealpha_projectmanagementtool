@@ -49,14 +49,14 @@ const TaskCard = React.memo(({ task, onDragEnd, onClick }: { task: Task, onDragE
       whileDrag={{ scale: 1.05, zIndex: 50 }}
       onDragEnd={(e, info) => onDragEnd(e, info, task)}
       onClick={() => onClick(task)}
-      className={`bg-white p-5 rounded-3xl cursor-grab active:cursor-grabbing transition-shadow duration-200 ease-out transform-gpu will-change-transform relative z-10 ${stale ? 'border-2 border-amber-200 shadow-[0_0_15px_rgba(251,191,36,0.3)] animate-pulse hover:animate-none' : 'border border-gray-100 shadow-sm hover:shadow-md'}`}
+      className={`bg-white p-4 rounded-2xl cursor-grab active:cursor-grabbing transition-shadow duration-200 ease-out transform-gpu will-change-transform relative z-10 ${stale ? 'border-2 border-amber-200 shadow-[0_0_15px_rgba(251,191,36,0.3)] animate-pulse hover:animate-none' : 'border border-slate-200/80 shadow-sm hover:border-slate-300 hover:shadow-soft'}`}
     >
       <div className="flex flex-wrap gap-2 mb-3">
         <span className="text-[10px] uppercase font-extrabold tracking-widest px-2.5 py-1 rounded-md bg-gray-50 text-gray-500">
           {task.priority || 'MEDIUM'}
         </span>
       </div>
-      <h4 className={`text-[15px] font-bold text-navy leading-snug transition-all duration-300 ${completed ? 'line-through opacity-50' : ''}`}>
+      <h4 className={`text-sm font-extrabold text-navy leading-snug transition-all duration-300 ${completed ? 'line-through opacity-50' : ''}`}>
         {task.title}
       </h4>
       <div className="mt-5 flex items-center justify-between">
@@ -184,17 +184,17 @@ const Board = () => {
 
   return (
     <div className="h-full flex flex-col">
-      <header className="mb-10 flex flex-col md:flex-row md:justify-between items-start md:items-center shrink-0 gap-4">
+      <header className="mb-7 flex flex-col md:flex-row md:justify-between items-start md:items-center shrink-0 gap-4">
         <div className="w-full">
-          <h1 className="font-display text-4xl font-bold mb-2 text-navy tracking-tight">Active Board</h1>
+          <h1 className="page-title mb-2">Active Board</h1>
           
           <div className="flex flex-wrap items-center gap-4 mt-2">
-            <div className="flex flex-wrap items-center gap-1 bg-white p-1 rounded-full border border-gray-200 shadow-sm overflow-x-auto">
+            <div className="flex flex-wrap items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
               {['ALL', 'MY TASKS', 'CRITICAL'].map(f => (
                 <button 
                   key={f}
                   onClick={() => setFilter(f)}
-                  className={`px-3 py-1 rounded-full text-xs font-bold transition-all duration-200 whitespace-nowrap ${filter === f ? 'bg-navy text-white shadow-md' : 'text-gray-400 hover:text-navy hover:bg-gray-50'}`}
+                  className={`px-3 py-1 rounded-full text-xs font-bold transition-all duration-200 whitespace-nowrap ${filter === f ? 'bg-[#526cf5] text-white shadow-sm' : 'text-gray-400 hover:text-navy hover:bg-gray-50'}`}
                 >
                   {f}
                 </button>
@@ -240,13 +240,13 @@ const Board = () => {
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 key={col.id} 
                 data-column-id={col.id} 
-                className="w-[85vw] md:w-[340px] min-w-[300px] snap-center shrink-0 flex flex-col max-h-full bg-white rounded-3xl shadow-soft p-5 border border-gray-50 min-h-[500px]"
+                className="w-[82vw] md:w-[320px] min-w-[290px] snap-center shrink-0 flex flex-col max-h-full bg-[#f8faff] rounded-2xl shadow-sm p-4 border border-slate-200 min-h-[500px]"
               >
                 <div className="flex items-center justify-between mb-5 px-1 shrink-0 pointer-events-none">
                   <div className="flex items-center gap-3">
                     <div className={`w-3 h-3 rounded-full ${col.color} shadow-sm`}></div>
                     <h3 className="font-bold text-navy">{col.title}</h3>
-                    <span className="bg-gray-100 text-xs px-2.5 py-1 rounded-full text-gray-500 font-bold">
+                    <span className="bg-white border border-slate-200 text-[10px] px-2.5 py-1 rounded-lg text-slate-500 font-extrabold">
                       {columnTasks.length}
                     </span>
                   </div>
@@ -266,7 +266,7 @@ const Board = () => {
                       )}
                       <button
                         onClick={() => setCreateColumnId(col.id)}
-                        className="w-full mt-2 text-sm font-bold text-gray-400 hover:text-navy hover:bg-gray-50 rounded-xl py-3 transition-colors duration-200 flex items-center justify-center gap-2 transform-gpu hover:-translate-y-0.5"
+                        className="w-full mt-2 text-sm font-bold text-slate-400 hover:text-[#526cf5] hover:bg-white rounded-xl py-3 transition-colors duration-200 flex items-center justify-center gap-2 transform-gpu hover:-translate-y-0.5"
                       >
                         <PlusIcon className="w-4 h-4" strokeWidth={2.5} /> Add Task
                       </button>

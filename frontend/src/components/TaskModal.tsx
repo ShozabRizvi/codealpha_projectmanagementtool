@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { XMarkIcon, PaperAirplaneIcon, ClockIcon, TrashIcon, ArrowUpTrayIcon, PaperClipIcon } from '@heroicons/react/24/outline';
 import { toast } from 'sonner';
-import { apiFetch } from '../api';
+import { apiFetch, isShowcaseMode } from '../api';
 
 interface Task {
   id: string;
@@ -192,37 +192,45 @@ const TaskModal: React.FC<Props> = ({ task, onClose, onDelete, onImageUploaded }
               </div>
             </div>
 
-            {/* Attachments (Image Upload) */}
-            <div className="mb-8">
-              <h3 className="text-sm font-bold text-navy mb-3">Attachments</h3>
-              {task.imageUrl && (
-                <div className="mb-4 h-48 rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
-                   <img src={`http://localhost:5000${task.imageUrl}`} className="w-full h-full object-cover" alt="Task attachment" />
-                </div>
-              )}
-              
-              <div 
-                className="bg-white p-6 rounded-2xl border-2 border-dashed border-gray-200 text-center hover:bg-gray-50 transition-colors cursor-pointer group"
-                onClick={() => fileInputRef.current?.click()}
-              >
-                <input 
-                  type="file" 
-                  accept="image/*" 
-                  className="hidden" 
-                  ref={fileInputRef} 
-                  onChange={handleImageUpload} 
-                />
-                <div className="flex flex-col items-center gap-2">
-                  <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <ArrowUpTrayIcon className="w-5 h-5" />
+            {!isShowcaseMode ? (
+              <>
+              <div className="mb-8">
+                <h3 className="text-sm font-bold text-navy mb-3">Attachments</h3>
+                {task.imageUrl && (
+                  <div className="mb-4 h-48 rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                     <img src={`http://localhost:5000${task.imageUrl}`} className="w-full h-full object-cover" alt="Task attachment" />
                   </div>
-                  <div>
-                    <p className="text-sm font-bold text-navy">{isUploading ? 'Uploading...' : 'Attach Image'}</p>
-                    <p className="text-xs font-medium text-gray-400 mt-1">PNG, JPG or GIF up to 5MB</p>
+                )}
+                
+                <div 
+                  className="bg-white p-6 rounded-2xl border-2 border-dashed border-gray-200 text-center hover:bg-gray-50 transition-colors cursor-pointer group"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <input 
+                    type="file" 
+                    accept="image/*" 
+                    className="hidden" 
+                    ref={fileInputRef} 
+                    onChange={handleImageUpload} 
+                  />
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <ArrowUpTrayIcon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-navy">{isUploading ? 'Uploading...' : 'Attach Image'}</p>
+                      <p className="text-xs font-medium text-gray-400 mt-1">PNG, JPG or GIF up to 5MB</p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+              </>
+              ) : (
+              <div className="mb-8 rounded-2xl border border-dashed border-slate-200 bg-white px-5 py-4">
+                <h3 className="text-sm font-extrabold text-navy">Attachments</h3>
+                <p className="mt-1 text-xs leading-5 text-slate-500">File uploads are available in the local full-stack version. They are disabled in this static browser showcase.</p>
+              </div>
+            )}
             {/* Comments */}
             <div>
               <h3 className="text-sm font-bold text-navy mb-4">Comments</h3>
@@ -266,10 +274,12 @@ const TaskModal: React.FC<Props> = ({ task, onClose, onDelete, onImageUploaded }
                     placeholder="Write a comment..."
                     className="w-full bg-white border border-gray-200 rounded-full pl-5 pr-12 py-3 text-sm font-semibold text-navy placeholder-gray-400 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition-all shadow-sm"
                   />
-                  <label className="absolute right-2 top-2 p-1.5 text-gray-400 hover:text-navy cursor-pointer transition-colors bg-white rounded-full">
-                    <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files && setCommentImage(e.target.files[0])} />
-                    <PaperClipIcon className="w-5 h-5" strokeWidth={2.5} />
-                  </label>
+                  {!isShowcaseMode && (
+                    <label className="absolute right-2 top-2 p-1.5 text-gray-400 hover:text-navy cursor-pointer transition-colors bg-white rounded-full">
+                      <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files && setCommentImage(e.target.files[0])} />
+                      <PaperClipIcon className="w-5 h-5" strokeWidth={2.5} />
+                    </label>
+                  )}
                   {commentImage && (
                     <div className="absolute -top-10 right-4 bg-white px-3 py-1 rounded-full text-xs font-bold text-navy shadow-md border border-gray-200 flex items-center gap-2">
                       <span className="truncate max-w-[100px]">{commentImage.name}</span>

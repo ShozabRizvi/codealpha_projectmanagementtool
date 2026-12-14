@@ -7,16 +7,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Nunito', 'sans-serif'],
-        display: ['Clash Display', 'sans-serif'],
+        sans: ['DM Sans', 'sans-serif'],
+        display: ['Manrope', 'sans-serif'],
       },
       colors: {
-        background: '#F7F8F9',
-        navy: '#1E1B4B',
+        background: '#F5F7FB',
+        navy: '#18263B',
+        accent: '#526CF5',
+        'accent-soft': '#EEF1FF',
       },
       boxShadow: {
-        soft: '0 20px 50px rgba(8, 112, 184, 0.07)',
-        nav: '0 10px 30px rgba(0, 0, 0, 0.05)',
+        soft: '0 12px 32px rgba(24, 38, 59, 0.055)',
+        nav: '0 8px 24px rgba(24, 38, 59, 0.06)',
+        panel: '0 20px 60px rgba(24, 38, 59, 0.10)',
       }
     },
   },

@@ -38,12 +38,12 @@ const Progress = () => {
     {
       name: 'Planned',
       value: timePlanned,
-      fill: '#e2e8f0', // slate-200
+      fill: '#e7ebf3', // slate-200
     },
     {
       name: 'Spent',
       value: timeSpent,
-      fill: '#1e1b4b', // navy
+      fill: '#18263b', // navy
     }
   ];
 
@@ -113,8 +113,8 @@ const Progress = () => {
               <AreaChart data={waveData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorCompleted" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#1e1b4b" stopOpacity={0.8}/>
-                    <stop offset="95%" stopColor="#1e1b4b" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#18263b" stopOpacity={0.8}/>
+                    <stop offset="95%" stopColor="#18263b" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -126,11 +126,11 @@ const Progress = () => {
                 <Area 
                   type="monotone" 
                   dataKey="completed" 
-                  stroke="#1e1b4b" 
+                  stroke="#18263b" 
                   strokeWidth={4}
                   fillOpacity={1} 
                   fill="url(#colorCompleted)" 
-                  activeDot={{ r: 8, strokeWidth: 0, fill: '#3b82f6' }}
+                  activeDot={{ r: 8, strokeWidth: 0, fill: '#526cf5' }}
                 />
               </AreaChart>
             </ResponsiveContainer>
