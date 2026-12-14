@@ -17,13 +17,6 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
 const isShowcaseMode = import.meta.env.VITE_SHOWCASE_MODE === 'true';
 
-const showcaseUser: User = {
-  id: 'member-you',
-  name: 'Demo Visitor',
-  email: 'visitor@tessela.demo',
-  role: 'MANAGER',
-};
-
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -31,14 +24,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     const token = localStorage.getItem('token');
     const storedUser = localStorage.getItem('user');
+
     if (token && storedUser) {
       try {
-        setUser(JSON.parse(storedUser));
+        setUser(JSON.parse(storedUser) as User);
       } catch {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
       }
     }
+
     setIsLoading(false);
   }, []);
 
@@ -52,6 +47,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     setUser(null);
+
     if (isShowcaseMode) {
       window.location.hash = '/login';
     } else {
@@ -60,7 +56,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isLoading, ...(isShowcaseMode ? { showcaseUser } : {}) } as AuthContextType & { showcaseUser?: User }>
+    <AuthContext.Provider value={{ user, login, logout, isLoading }}>
       {!isLoading && children}
     </AuthContext.Provider>
   );
