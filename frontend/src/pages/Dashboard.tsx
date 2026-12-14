@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   FolderIcon,
@@ -17,7 +17,7 @@ type Workspace = {
   id: string;
   name: string;
   projects?: Array<{ id: string; title: string; description?: string; status?: string }>;
-  members?: Array<{ id: string; name: string; email?: string }>;
+  members?: Array<{ id: string; name: string; email?: string; role?: string }>;
   auditLogs?: Array<{ id: string; action: string; timestamp: string; user?: { name: string } }>;
 };
 
