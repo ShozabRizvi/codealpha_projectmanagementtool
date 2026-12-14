@@ -17,7 +17,7 @@ const Login = () => {
 
   const startShowcase = () => {
     login('tessela-local-showcase-session', {
-      id: 'tessela-showcase-user',
+      id: 'member-you',
       name: 'Demo Visitor',
       email: 'visitor@tessela.demo',
       role: 'MANAGER',
