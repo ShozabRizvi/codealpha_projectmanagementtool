@@ -193,7 +193,7 @@ const TaskModal: React.FC<Props> = ({ task, onClose, onDelete, onImageUploaded }
             </div>
 
             {!isShowcaseMode ? (
-              {/* Attachments (Image Upload) */}
+              <>
               <div className="mb-8">
                 <h3 className="text-sm font-bold text-navy mb-3">Attachments</h3>
                 {task.imageUrl && (
@@ -224,6 +224,7 @@ const TaskModal: React.FC<Props> = ({ task, onClose, onDelete, onImageUploaded }
                   </div>
                 </div>
               </div>
+              </>
               ) : (
               <div className="mb-8 rounded-2xl border border-dashed border-slate-200 bg-white px-5 py-4">
                 <h3 className="text-sm font-extrabold text-navy">Attachments</h3>
