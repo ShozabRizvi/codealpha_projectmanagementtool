@@ -17,6 +17,9 @@ jobs:
   build:
     name: Build and upload showcase
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     defaults:
       run:
         working-directory: frontend
