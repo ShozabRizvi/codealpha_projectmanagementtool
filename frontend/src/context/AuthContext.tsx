@@ -18,7 +18,7 @@ const AuthContext = createContext<AuthContextType>({} as AuthContextType);
 const isShowcaseMode = import.meta.env.VITE_SHOWCASE_MODE === 'true';
 
 const showcaseUser: User = {
-  id: 'tessela-showcase-user',
+  id: 'member-you',
   name: 'Demo Visitor',
   email: 'visitor@tessela.demo',
   role: 'MANAGER',
