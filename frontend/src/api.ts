@@ -206,7 +206,10 @@ const mockApiFetch = async (endpoint: string, options: RequestInit = {}) => {
 
   if (path.startsWith('/search')) {
     const query = new URLSearchParams(endpoint.split('?')[1] || '').get('q')?.toLowerCase() || '';
-    return clone(state.tasks.filter((task) => task.title.toLowerCase().includes(query)));
+    return clone({
+      tasks: state.tasks.filter((task) => task.title.toLowerCase().includes(query)),
+      projects: state.projects.filter((project) => project.title.toLowerCase().includes(query)),
+    });
   }
 
   return {};
